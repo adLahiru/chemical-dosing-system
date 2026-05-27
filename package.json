@@ -1,0 +1,19 @@
+{
+  "name": "chemical-dosing-system",
+  "version": "1.0.0",
+  "description": "Hospital chemical dosing system — 3 ESP32 units communicating via MQTT over WiFi",
+  "scripts": {
+    "broker":       "node broker/index.js",
+    "dev":          "node broker/index.js",
+
+    "build":        "bash scripts/build-all.sh",
+    "build:main":   "cd firmware/esp32-main  && pio run",
+    "build:tank1":  "cd firmware/esp32-tank1 && pio run",
+    "build:tank2":  "cd firmware/esp32-tank2 && pio run"
+  },
+  "dependencies": {
+    "aedes": "^1.0.2",
+    "mqtt":  "^5.15.1",
+    "ws":    "^8.21.0"
+  }
+}
