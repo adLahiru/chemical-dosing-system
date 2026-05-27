@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "author": "Lahiru Dilshan",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot1",
+      "top": -120,
+      "left": -200,
+      "attrs": { "label": "Dispensing Tank 1 Level (Piezometer)" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": 160,
+      "left": -200,
+      "attrs": { "color": "limegreen", "label": "Tank 1 Inlet Valve" }
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": 230,
+      "left": -260,
+      "attrs": { "pins": "i2c", "label": "Tank 1 Status Display" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+
+    [ "esp:34",    "pot1:SIG", "purple",    [ "h-30", "v-60", "h-140" ] ],
+    [ "esp:3V3",   "pot1:VCC", "red",       [ "h-50", "v-40", "h-130" ] ],
+    [ "esp:GND.1", "pot1:GND", "black",     [ "h-70", "v-100","h-100" ] ],
+
+    [ "esp:25",    "led1:A",   "limegreen", [ "h-30", "v100", "h-165" ] ],
+    [ "esp:GND.1", "led1:C",   "black",     [ "h-80", "v80",  "h-85"  ] ],
+
+    [ "esp:21",    "lcd1:SDA", "green",     [] ],
+    [ "esp:22",    "lcd1:SCL", "gold",      [] ],
+    [ "esp:3V3",   "lcd1:VCC", "red",       [] ],
+    [ "esp:GND.2", "lcd1:GND", "black",     [] ]
+  ],
+  "dependencies": {}
+}
