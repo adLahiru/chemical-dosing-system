@@ -1,0 +1,29 @@
+{
+  "folders": [
+    {
+      "name": "Main Unit ESP32 (Water + Chem + Displays)",
+      "path": "firmware/esp32-main"
+    },
+    {
+      "name": "Tank 1 ESP32 — Far Location A",
+      "path": "firmware/esp32-tank1"
+    },
+    {
+      "name": "Tank 2 ESP32 — Far Location B",
+      "path": "firmware/esp32-tank2"
+    },
+    {
+      "name": "MQTT Broker",
+      "path": "broker"
+    }
+  ],
+  "extensions": {
+    "recommendations": [
+      "platformio.platformio-ide",
+      "wokwi.wokwi-vscode"
+    ],
+    "unwantedRecommendations": [
+      "ms-vscode.cpptools-extension-pack"
+    ]
+  }
+}
