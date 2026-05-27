@@ -1,0 +1,10 @@
+[wokwi]
+version = 1
+elf = ".pio/build/esp32dev/firmware.elf"
+firmware = ".pio/build/esp32dev/firmware.bin"
+
+# ── Network note ─────────────────────────────────────────────────────────────
+# The ESP32 code connects to the MQTT broker using "host.wokwi.internal" which
+# automatically resolves to the host machine. No [[net.forward]] entry is needed
+# for ESP32→host outbound connections; [[net.forward]] is only for host→ESP32
+# inbound access (e.g., exposing a web server on the ESP32 to a browser on host).

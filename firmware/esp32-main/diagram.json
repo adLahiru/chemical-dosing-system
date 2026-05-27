@@ -1,0 +1,138 @@
+{
+  "version": 1,
+  "author": "Lahiru Dilshan",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": -201.6, "left": 254.44, "attrs": {} },
+    {
+      "type": "board-ssd1306",
+      "id": "oled2",
+      "top": -457.66,
+      "left": -383.77,
+      "attrs": { "i2cAddress": "0x3c", "label": "Water Gauge" }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot1",
+      "top": -440,
+      "left": -230,
+      "attrs": { "label": "Water Tank Level" }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot2",
+      "top": -440,
+      "left": -90,
+      "attrs": { "label": "Chemical Tank Level" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": -310,
+      "left": -250,
+      "attrs": { "color": "limegreen", "label": "Purified Water Tank Valve" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -310.8,
+      "left": -121,
+      "attrs": { "color": "blue", "label": "Chemical Supply Pump" }
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": -176,
+      "left": -330.4,
+      "attrs": { "pins": "i2c", "label": "Flow Rate Display" }
+    },
+    {
+      "type": "wokwi-lcd2004",
+      "id": "lcd2",
+      "top": -460,
+      "left": 490,
+      "attrs": { "pins": "i2c", "label": "Status Display" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": -300,
+      "left": 820,
+      "attrs": { "color": "green", "xray": "1", "label": "Chemical Leak Sensor" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn2",
+      "top": -180,
+      "left": 820,
+      "attrs": { "color": "green", "xray": "1", "label": "Valve Block Sensor" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz2",
+      "top": -50,
+      "left": 820,
+      "attrs": { "volume": "0.1", "label": "Alarm Buzzer" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led5",
+      "top": 82.8,
+      "left": -82.6,
+      "attrs": { "color": "limegreen", "label": "Mixing Chamber Valve" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn3",
+      "top": 54.2,
+      "left": -307.2,
+      "attrs": { "color": "green", "xray": "1", "label": "Concentration Issue Sensor" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led7",
+      "top": 80,
+      "left": 80,
+      "attrs": { "color": "blue", "label": "Diluted Chemical Distribution Pump" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:34", "pot1:SIG", "purple", [ "h-30", "v-80", "h-440" ] ],
+    [ "esp:3V3", "pot1:VCC", "red", [ "h-60", "v-40", "h-410" ] ],
+    [ "esp:GND.1", "pot1:GND", "black", [ "h-70", "v-120", "h-420" ] ],
+    [ "esp:35", "pot2:SIG", "purple", [ "h-30", "v-60", "h-300" ] ],
+    [ "esp:3V3", "pot2:VCC", "red", [ "h-50", "v-30", "h-280" ] ],
+    [ "esp:GND.1", "pot2:GND", "black", [ "h-80", "v-110", "h-290" ] ],
+    [ "esp:33", "oled2:SDA", "green", [ "h-20", "v-80", "h-507.85", "v-265.6" ] ],
+    [ "esp:32", "oled2:SCL", "gold", [ "h-30", "v-90", "h-507.45", "v-246" ] ],
+    [ "esp:3V3", "oled2:VCC", "red", [ "h-70", "v-50", "h-573.05", "v-228.4" ] ],
+    [ "esp:GND.1", "oled2:GND", "black", [ "h-90", "v-130", "h-562.65", "v-273.2" ] ],
+    [ "esp:33", "lcd1:SDA", "green", [ "h-25", "v67.2", "h-579.65", "v-86.6" ] ],
+    [ "esp:32", "lcd1:SCL", "gold", [ "h-35", "v86.4", "h-579.25", "v-86.7" ] ],
+    [ "esp:3V3", "lcd1:VCC", "red", [ "h-80", "v163.2", "h-505.45" ] ],
+    [ "esp:GND.1", "lcd1:GND", "black", [ "h-95", "v30", "h-528.85", "v-130" ] ],
+    [ "esp:25", "led1:A", "blue", [ "h-30", "v-130", "h-305.85", "v-42.8" ] ],
+    [ "esp:GND.1", "led1:C", "black", [ "h-100", "v-100", "h-283.85", "v-120.8" ] ],
+    [ "esp:26", "led2:A", "limegreen", [ "h-40", "v-130", "h-430.25", "v-51.6" ] ],
+    [ "esp:GND.1", "led2:C", "black", [ "h-110", "v-100", "h-408.25", "v-120" ] ],
+    [ "esp:27", "led5:A", "limegreen", [ "h-30", "v110", "h-267.45", "v91.6" ] ],
+    [ "esp:GND.1", "led5:C", "black", [ "h-115", "v85", "h-230.45", "v87.8" ] ],
+    [ "esp:14", "led7:A", "blue", [ "h-30", "v100", "h-104.25", "v89.2" ] ],
+    [ "esp:GND.1", "led7:C", "black", [ "h-120", "v80", "h-62.25", "v90" ] ],
+    [ "esp:13", "btn3:1.l", "yellow", [ "h-30", "v60", "h-330" ] ],
+    [ "esp:GND.1", "btn3:2.l", "black", [ "h-130", "v50", "h-310" ] ],
+    [ "esp:21", "lcd2:SDA", "green", [ "h20", "v-260", "h35" ] ],
+    [ "esp:22", "lcd2:SCL", "gold", [ "h30", "v-270", "h45" ] ],
+    [ "esp:3V3", "lcd2:VCC", "red", [ "h40", "v-220", "h85" ] ],
+    [ "esp:GND.2", "lcd2:GND", "black", [ "h50", "v-240", "h75" ] ],
+    [ "esp:23", "btn1:1.r", "yellow", [ "h40", "v-134.4", "h491.8" ] ],
+    [ "esp:GND.2", "btn1:2.r", "black", [ "h60", "v-38.4", "h471.8" ] ],
+    [ "esp:19", "btn2:1.r", "yellow", [ "h40", "v-80", "h360" ] ],
+    [ "esp:GND.2", "btn2:2.r", "black", [ "h60", "v-28.8", "h471.8" ] ],
+    [ "esp:18", "bz2:1", "orange", [ "h50", "v134.4", "h441.8" ] ],
+    [ "esp:GND.2", "bz2:2", "black", [ "h70", "v70", "h467.6", "v136.8" ] ]
+  ],
+  "dependencies": {}
+}
